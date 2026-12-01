@@ -1,11 +1,13 @@
-% Referencias del borrador. Las marcadas con "TODO autores" vienen de estadodelarte.md sin autores
-% completos: verificar autores, paginas y DOI antes de enviar.
+% Referencias del borrador. Verificadas el 2026-11-30 contra arXiv, Crossref (DOI) y Semantic Scholar.
+% IEEEtran.bst no imprime el campo doi: el DOI va en note (xdoi = verificado pero oculto, para caber en 8 paginas). IEEE abrevia con "et al." mas de 6 autores.
 
 % ---------------------------------------------------------------- tecnicas
 @inproceedings{mildenhall2020nerf,
   author    = {B. Mildenhall and P. P. Srinivasan and M. Tancik and J. T. Barron and R. Ramamoorthi and R. Ng},
   title     = {{NeRF}: Representing Scenes as Neural Radiance Fields for View Synthesis},
   booktitle = {Proc. Eur. Conf. Comput. Vis. (ECCV)},
+  pages     = {405--421},
+  xdoi      = { 10.1007/978-3-030-58452-8\_24},
   year      = {2020}
 }
 @article{kerbl2023gaussian,
@@ -14,6 +16,7 @@
   journal = {ACM Trans. Graph.},
   volume  = {42},
   number  = {4},
+  xdoi    = { 10.1145/3592433},
   year    = {2023}
 }
 @article{mueller2022instant,
@@ -22,12 +25,15 @@
   journal = {ACM Trans. Graph.},
   volume  = {41},
   number  = {4},
+  xdoi    = { 10.1145/3528223.3530127},
   year    = {2022}
 }
 @inproceedings{tancik2023nerfstudio,
   author    = {M. Tancik and others},
   title     = {Nerfstudio: A Modular Framework for Neural Radiance Field Development},
   booktitle = {Proc. ACM SIGGRAPH Conf.},
+  pages     = {1--12},
+  xdoi      = { 10.1145/3588432.3591516},
   year      = {2023}
 }
 @misc{ye2024gsplat,
@@ -40,24 +46,32 @@
   author    = {J. L. Sch{\"o}nberger and J.-M. Frahm},
   title     = {Structure-from-Motion Revisited},
   booktitle = {Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages     = {4104--4113},
+  xdoi      = { 10.1109/CVPR.2016.445},
   year      = {2016}
 }
 @inproceedings{schoenberger2016mvs,
-  author    = {J. L. Sch{\"o}nberger and E. Zheng and M. Pollefeys and J.-M. Frahm},
+  author    = {J. L. Sch{\"o}nberger and E. Zheng and J.-M. Frahm and M. Pollefeys},
   title     = {Pixelwise View Selection for Unstructured Multi-View Stereo},
   booktitle = {Proc. Eur. Conf. Comput. Vis. (ECCV)},
+  pages     = {501--518},
+  xdoi      = { 10.1007/978-3-319-46487-9\_31},
   year      = {2016}
 }
 @inproceedings{curless1996volumetric,
   author    = {B. Curless and M. Levoy},
   title     = {A Volumetric Method for Building Complex Models from Range Images},
   booktitle = {Proc. ACM SIGGRAPH},
+  pages     = {303--312},
+  xdoi      = { 10.1145/237170.237269},
   year      = {1996}
 }
 @inproceedings{newcombe2011kinectfusion,
   author    = {R. A. Newcombe and others},
   title     = {{KinectFusion}: Real-Time Dense Surface Mapping and Tracking},
   booktitle = {Proc. IEEE Int. Symp. Mixed Augmented Reality (ISMAR)},
+  pages     = {127--136},
+  xdoi      = { 10.1109/ISMAR.2011.6092378},
   year      = {2011}
 }
 @misc{zhou2018open3d,
@@ -106,6 +120,7 @@
   volume  = {47},
   number  = {6},
   pages   = {2280--2292},
+  xdoi    = { 10.1016/j.patcog.2014.01.005},
   year    = {2014}
 }
 @manual{intel2020l515,
@@ -125,29 +140,28 @@
   journal = {ACM Trans. Graph.},
   volume  = {36},
   number  = {4},
+  xdoi    = { 10.1145/3072959.3073599},
   year    = {2017}
 }
 @inproceedings{jensen2014dtu,
   author    = {R. Jensen and A. Dahl and G. Vogiatzis and E. Tola and H. Aan{\ae}s},
   title     = {Large Scale Multi-View Stereopsis Evaluation},
   booktitle = {Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages     = {406--413},
+  xdoi      = { 10.1109/CVPR.2014.59},
   year      = {2014}
 }
 
-% ---------------------------------------------------------------- estado del arte (estadodelarte.md)
+% ---------------------------------------------------------------- estado del arte
 @article{haroon2026virtus,
-  author  = {Haroon and others},
+  author  = {A. Haroon and A. Lakshman and B. Balasubramaniam and B. Li},
   title   = {{VIRTUS-FPP}: Virtual Sensor Modeling for Fringe Projection Profilometry in {NVIDIA Isaac Sim}},
   journal = {IEEE Sensors J.},
-  note    = {doi: 10.1109/JSEN.2026.3698278; arXiv:2509.22685},
+  volume  = {26},
+  number  = {14},
+  pages   = {21048--21056},
+  note    = {doi: 10.1109/JSEN.2026.3698278},
   year    = {2026}
-}
-@inproceedings{zielinski2026comparative,
-  author    = {Zieli{\'n}ski and others},
-  title     = {A Comparative Evaluation of Geometric Accuracy in {NeRF} and {G}aussian Splatting},
-  booktitle = {Proc. Polish Conf. Artif. Intell. (PP-RAI)},
-  note      = {arXiv:2604.18205},
-  year      = {2026}
 }
 @article{remondino2023critical,
   author  = {F. Remondino and A. Karami and Z. Yan and G. Mazzacca and S. Rigon and R. Qin},
@@ -156,31 +170,35 @@
   volume  = {15},
   number  = {14},
   pages   = {3585},
+  note    = {doi: 10.3390/rs15143585},
   year    = {2023}
 }
 @misc{karami2023nerfbk,
-  author = {A. Karami and others},
+  author = {A. Karami and S. Rigon and G. Mazzacca and Z. Yan and F. Remondino},
   title  = {{NeRFBK}: A High-Quality Benchmark for {NeRF}-Based {3D} Reconstruction},
   note   = {arXiv:2306.06300},
   year   = {2023}
 }
 @article{arshad2024plant,
-  author  = {M. A. Arshad and others},
+  author  = {M. A. Arshad and T. Jubery and J. Afful and A. Jignasu and A. Balu and B. Ganapathysubramanian and S. Sarkar and A. Krishnamurthy},
   title   = {Evaluating Neural Radiance Fields for {3D} Plant Geometry Reconstruction in Field Conditions},
   journal = {Plant Phenomics},
-  note    = {arXiv:2402.10344},
+  volume  = {6},
+  pages   = {0235},
+  note    = {doi: 10.34133/plantphenomics.0235},
   year    = {2024}
 }
 @article{jutzi2023tls,
-  author  = {B. Jutzi and others},
+  author  = {I. Petrovska and M. J{\"a}ger and D. Haitz and B. Jutzi},
   title   = {Geometric Accuracy Analysis Between Neural Radiance Fields ({NeRFs}) and Terrestrial Laser Scanning ({TLS})},
   journal = {Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci.},
   volume  = {XLVIII-1/W3-2023},
   pages   = {153--159},
+  note    = {doi: 10.5194/isprs-archives-XLVIII-1-W3-2023-153-2023},
   year    = {2023}
 }
 @article{rs2025archaeo,
-  author  = {{TODO autores}},
+  author  = {M. {\'A}. Mat{\'e}-Gonz{\'a}lez and R. Yali and J. Rodr{\'\i}guez-Hern{\'a}ndez and E. Gonz{\'a}lez-Gonz{\'a}lez and J. Aguirre de Mata},
   title   = {Comparison of {NeRF}- and {SfM}-Based Methods for Point Cloud Reconstruction for Small-Sized Archaeological Artifacts},
   journal = {Remote Sens.},
   volume  = {17},
@@ -190,15 +208,16 @@
   year    = {2025}
 }
 @article{isprs2025gs,
-  author  = {{TODO autores}},
+  author  = {I. Petrovska and B. Jutzi},
   title   = {{3D} {G}aussian Splatting Methods for Real-World Scenarios},
   journal = {ISPRS Ann. Photogramm. Remote Sens. Spatial Inf. Sci.},
   volume  = {X-G-2025},
-  pages   = {641},
+  pages   = {641--648},
+  note    = {doi: 10.5194/isprs-annals-X-G-2025-641-2025},
   year    = {2025}
 }
 @article{sensors2025industrial,
-  author  = {{TODO autores}},
+  author  = {A. Nazim and M. Kondr{\'a}t and K. Zidek and J. Pitel},
   title   = {Methodology of Object Reconstruction by Photogrammetry and Structured-Light Scanning for Industrial {3D} Visualisation},
   journal = {Sensors},
   volume  = {25},
@@ -207,33 +226,32 @@
   note    = {doi: 10.3390/s25237177},
   year    = {2025}
 }
-@inproceedings{burde2025pose,
-  author    = {V. Burde and others},
-  title     = {Comparative Evaluation of {3D} Reconstruction Methods for Object Pose Estimation},
-  booktitle = {Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV)},
-  year      = {2025}
-}
 @inproceedings{sudhakar2023sim2real,
-  author    = {S. Sudhakar and others},
+  author    = {S. Sudhakar and J. Hanzelka and J. Bobillot and T. Randhavane and N. Joshi and V. Vineet},
   title     = {Exploring the {Sim2Real} Gap Using Digital Twins},
   booktitle = {Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)},
+  pages     = {20361--20370},
+  xdoi      = { 10.1109/ICCV51070.2023.01867},
   year      = {2023}
 }
 @inproceedings{dong2025dtc,
   author    = {Z. Dong and others},
   title     = {Digital Twin Catalog: A Large-Scale Photorealistic {3D} Object Digital Twin Dataset},
   booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
-  note      = {arXiv:2504.08541},
+  pages     = {753--763},
+  xdoi      = { 10.1109/CVPR52734.2025.00079},
   year      = {2025}
 }
 @inproceedings{kuang2023orb,
-  author    = {Z. Kuang and others},
+  author    = {Z. Kuang and Y. Zhang and H.-X. Yu and S. Agarwala and S. Wu and J. Wu},
   title     = {{Stanford-ORB}: A Real-World {3D} Object Inverse Rendering Benchmark},
-  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS) Datasets Benchmarks Track},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {36},
+  pages     = {46938--46957},
   year      = {2023}
 }
 @misc{realcad2026,
-  author = {{TODO autores}},
+  author = {Y. Sun and Z. Lu and K. Tang and X.-S. Hua},
   title  = {{RealCAD}: Towards Real-World Image-to-{CAD} Reconstruction under Domain Shift and Parameter Bias},
   note   = {arXiv:2608.30617},
   year   = {2026}
@@ -244,36 +262,84 @@
   journal = {GigaScience},
   volume  = {13},
   pages   = {giae035},
+  note    = {doi: 10.1093/gigascience/giae035},
   year    = {2024}
 }
-@misc{qureshi2024splatsim,
-  author = {M. N. Qureshi and others},
-  title  = {{SplatSim}: Zero-Shot {Sim2Real} Transfer of {RGB} Manipulation Policies Using {G}aussian Splatting},
-  note   = {arXiv:2409.10161},
-  year   = {2024}
+@inproceedings{qureshi2024splatsim,
+  author    = {M. N. Qureshi and S. Garg and F. Yandun and D. Held and G. Kantor and A. Silwal},
+  title     = {{SplatSim}: Zero-Shot {Sim2Real} Transfer of {RGB} Manipulation Policies Using {G}aussian Splatting},
+  booktitle = {Proc. IEEE Int. Conf. Robot. Autom. (ICRA)},
+  pages     = {6502--6509},
+  xdoi      = { 10.1109/ICRA55743.2025.11128339},
+  year      = {2025}
 }
 @misc{robogsim2024,
-  author = {{TODO autores}},
+  author = {X. Li and others},
   title  = {{RoboGSim}: A {Real2Sim2Real} Robotic {G}aussian Splatting Simulator},
   note   = {arXiv:2411.11839},
   year   = {2024}
 }
 @misc{realitygap2025,
-  author = {{TODO autores}},
+  author = {E. Aljalbout and others},
   title  = {The Reality Gap in Robotics: Challenges, Solutions, and Best Practices},
   note   = {arXiv:2510.20808},
   year   = {2025}
 }
-@misc{bonetto2023grade,
-  author = {E. Bonetto and C. Xu and A. Ahmad},
-  title  = {{GRADE}: Generating Realistic and Dynamic Environments for Robotics Research with {Isaac Sim}},
-  note   = {arXiv:2303.04466},
-  year   = {2023}
+@article{bonetto2023grade,
+  author  = {E. Bonetto and C. Xu and A. Ahmad},
+  title   = {{GRADE}: Generating Realistic and Dynamic Environments for Robotics Research with {Isaac Sim}},
+  journal = {Int. J. Robot. Res.},
+  volume  = {45},
+  number  = {2},
+  pages   = {204--232},
+  note    = {doi: 10.1177/02783649251346211},
+  year    = {2026}
 }
 @article{jms2020printed,
-  author  = {{TODO autores}},
+  author  = {N. Decker and Y. Wang and Q. Huang},
   title   = {Efficiently Registering Scan Point Clouds of {3D} Printed Parts for Shape Accuracy Assessment and Modeling},
   journal = {J. Manuf. Syst.},
-  note    = {ScienceDirect PII S0278612520300455},
+  volume  = {56},
+  pages   = {587--597},
+  note    = {doi: 10.1016/j.jmsy.2020.04.001},
   year    = {2020}
+}
+
+% ---------------------------------------------------------------- IEEE Trans. Instrum. Meas.
+@article{zhang2026port,
+  author  = {Y. Zhang and O. A. Postolache and X. Man and M. He and Y. Shen and C. Mi},
+  title   = {A Digital Twin-Based Simulation Platform for Synthetic Data Generation in Port Vision Measurement},
+  journal = {IEEE Trans. Instrum. Meas.},
+  volume  = {75},
+  pages   = {5015018},
+  note    = {doi: 10.1109/TIM.2026.3709526},
+  year    = {2026}
+}
+@article{tang2023dtrms,
+  author  = {Y. Tang and Y. Wang and H. Tan and W. Peng and H. Xie and X. Liu},
+  title   = {A Digital Twin-Based Intelligent Robotic Measurement System for Freeform Surface Parts},
+  journal = {IEEE Trans. Instrum. Meas.},
+  volume  = {72},
+  pages   = {1--13},
+  note    = {doi: 10.1109/TIM.2023.3261933},
+  year    = {2023}
+}
+@article{li2026tmegs,
+  author  = {Y. Li and M. Qin and Y. Zhang and S. Wen and C. Hua},
+  title   = {{TME-GS}: Temporal Mixture-of-Experts {G}aussian Splatting for Dynamic Visual Measurement and Reconstruction},
+  journal = {IEEE Trans. Instrum. Meas.},
+  volume  = {75},
+  pages   = {5021213},
+  note    = {doi: 10.1109/TIM.2026.3750547},
+  year    = {2026}
+}
+@article{pasinetti2019tof,
+  author  = {S. Pasinetti and M. M. Hassan and J. Eberhardt and M. Lancini and F. Docchio and G. Sansoni},
+  title   = {Performance Analysis of the {PMD} {Camboard} {Picoflexx} Time-of-Flight Camera for Markerless Motion Capture Applications},
+  journal = {IEEE Trans. Instrum. Meas.},
+  volume  = {68},
+  number  = {11},
+  pages   = {4456--4471},
+  note    = {doi: 10.1109/TIM.2018.2889233},
+  year    = {2019}
 }

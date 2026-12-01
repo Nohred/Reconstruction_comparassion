@@ -14,6 +14,7 @@ escribe en Articulo/:
 Texto en ingles (la revista lo exige); los nombres cortos salen de la config.
 """
 import json
+import sys
 import re
 
 import numpy as np
@@ -51,13 +52,16 @@ def val(m, t, k, bloque="sin_icp"):
 # ----------------------------------------------------------------------------- figuras
 def fig_gemelo(cfg, caps, path, plt):
     import cv2
-    y0, y1, x0, x1 = cfg["gemelo_recorte_px"]
     roots = {"real": repo_path(load_config("common")["paths"]["real_root"]),
              "sintetica": repo_path(load_config("common")["paths"]["synthetic_root"])}
     fig, axs = plt.subplots(2, len(caps), figsize=(COL2, 2.25), squeeze=False)
     for j, c in enumerate(caps):
+        # objetos altos salen cortados en la camara media: vista propia (camara y recorte) por captura
+        vista = (cfg.get("gemelo_vistas") or {}).get(c, {})
+        cam = vista.get("camara", cfg["gemelo_camara"])
+        y0, y1, x0, x1 = vista.get("recorte_px", cfg["gemelo_recorte_px"])
         for i, fu in enumerate(FUENTES):
-            f = roots[fu] / c / cfg["gemelo_camara"] / cfg["gemelo_parada"] / "color.png"
+            f = roots[fu] / c / cam / cfg["gemelo_parada"] / "color.png"
             im = cv2.imread(str(f))[y0:y1, x0:x1, ::-1]
             ax = axs[i][j]
             ax.imshow(im)
@@ -82,6 +86,8 @@ def fig_limpieza(cfg, lcfg, ev, path, plt, o3d, rng):
     fig, axs = plt.subplots(len(tecs), 1, figsize=(COL1, 0.8 * len(tecs) + 0.45), squeeze=False,
                             sharex=True, sharey=True, layout="constrained")
     htop = 0.0
+    color = {k: v[1] for k, v in LIMPIEZA_COLOR.items()}
+    color[OUTLIER] = "#1a9e45"          # verde: el naranja del informe no se distingue del rojo (flotantes)
     for i, t in enumerate(tecs):
         P = np.asarray(o3d.io.read_point_cloud(str(rdir / t / "resultado.ply")).points)
         _, info, (Q, lab) = clean_cloud(P, roi, lcfg, o3d, etiquetas=True)
@@ -91,7 +97,7 @@ def fig_limpieza(cfg, lcfg, ev, path, plt, o3d, rng):
         for code in (PISO, CONSERVADO, OUTLIER, FLOTANTE):
             k = lab == code
             big = code in (OUTLIER, FLOTANTE)
-            ax.scatter(Q[k, 0] / MM, -Q[k, 2] / MM, s=2.5 if big else 0.25, c=LIMPIEZA_COLOR[code][1], lw=0,
+            ax.scatter(Q[k, 0] / MM, -Q[k, 2] / MM, s=2.5 if big else 0.25, c=color[code], lw=0,
                        rasterized=True)
         htop = max(htop, float(np.percentile(-Q[lab == CONSERVADO, 2] / MM, 99.9)))
         p = info["pasos"]
@@ -103,7 +109,7 @@ def fig_limpieza(cfg, lcfg, ev, path, plt, o3d, rng):
                      loc="left", color=TXT2, fontsize=6)
     axs[-1][0].set_xlabel("x (mm)")
     axs[0][0].set_ylim(-0.25 * htop, 1.6 * htop)     # flotantes mas altos quedan fuera (se cuentan en el titulo)
-    h = [plt.Line2D([], [], marker="o", ls="", color=LIMPIEZA_COLOR[k][1], ms=3) for k in LIMPIEZA_EN]
+    h = [plt.Line2D([], [], marker="o", ls="", color=color[k], ms=3) for k in LIMPIEZA_EN]
     fig.legend(h, list(LIMPIEZA_EN.values()), ncol=4, loc="outside upper center", handletextpad=0.1,
                columnspacing=0.8)
     fig.savefig(path, dpi=300)
@@ -350,6 +356,10 @@ def main():
     out = repo_path(cfg["dir"])
     (out / "figuras").mkdir(parents=True, exist_ok=True)
     (out / "tablas").mkdir(parents=True, exist_ok=True)
+    if "--solo-gemelo" in sys.argv:       # solo Articulo/figuras/gemelo.pdf (no toca tablas ni otras figuras)
+        fig_gemelo(cfg, caps, out / "figuras" / "gemelo.pdf", plt)
+        print(f"-> {out}/figuras/gemelo.pdf")
+        return
 
     fig_gemelo(cfg, caps, out / "figuras" / "gemelo.pdf", plt)
     fig_limpieza(cfg, rc["limpieza"], ev, out / "figuras" / "limpieza.pdf", plt, o3d, rng)

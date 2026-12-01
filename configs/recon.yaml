@@ -131,6 +131,9 @@ articulo:                          # recon/articulo.py -> Articulo/figuras/*.pdf
   gemelo_camara: media             # foto real vs gemelo
   gemelo_parada: stop_00
   gemelo_recorte_px: [300, 650, 380, 900]   # y0, y1, x0, x1 sobre 1280x720 (tablero y objeto)
+  gemelo_vistas:                   # objetos altos: en la camara media salen cortados (misma proporcion 0.673)
+    bunny_x200: {camara: alta, recorte_px: [120, 525, 385, 987]}
+    cesar: {camara: alta, recorte_px: [120, 525, 385, 987]}
   limpieza_captura: [real, artefacto]       # figura de limpieza
   error_captura: artefacto                  # figura de error real vs gemelo
   puntos_figura: 30000
