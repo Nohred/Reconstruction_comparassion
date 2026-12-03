@@ -123,7 +123,8 @@ reporte:                           # recon/reporte.py -> Resultados/<dir>/report
 
 articulo:                          # recon/articulo.py -> Articulo/figuras/*.pdf + Articulo/tablas/*.tex
   dir: Articulo
-  mediciones: Articulo/datos/mediciones_impresion.yaml
+  mediciones: Articulo/datos/mediciones_impresion_PI2.yaml     # tabla impresion + \printmae/rms/max
+  mediciones_previas: Articulo/datos/mediciones_impresion_P1.yaml   # \printmaeprev (medicion anterior)
   capturas: [bunny_x100, bunny_x200, artefacto, P1, cesar]   # orden en tablas y figuras
   nombres: {bunny_x100: "Bunny-S", bunny_x200: "Bunny-L", artefacto: "PI2", P1: "P1", cesar: "Caesar"}
   materiales: {pla_beige: "PLA beige", pla_glow: "PLA glow (transl.)", petg_gris: "PETG grey"}

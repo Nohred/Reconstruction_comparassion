@@ -3,7 +3,7 @@
     tools/ns_py.sh -m recon.articulo        (./run.sh articulo; compila Articulo/main.tex)
 
 Lee Reconstrucciones/{real,sintetica}/<captura>/evaluacion/metricas.json, las capturas, los logs de
-validacion del gemelo y Articulo/datos/mediciones_impresion.yaml (configs/recon.yaml articulo) y
+validacion del gemelo y Articulo/datos/mediciones_impresion_*.yaml (configs/recon.yaml articulo) y
 escribe en Articulo/:
   figuras/gemelo.pdf      foto real vs render del gemelo (misma camara y parada), todas las capturas
   figuras/limpieza.pdf    que quita la limpieza en cada tecnica (una captura)
@@ -235,22 +235,37 @@ def tabla_capturas(cfg, caps, o3d):
     return L + [r"\bottomrule", r"\end{tabular}"]
 
 
-def tabla_impresion(cfg):
-    d = yaml.safe_load(open(repo_path(cfg["mediciones"]), encoding="utf-8"))
-    L = [r"\begin{tabular}{lrrr}", r"\toprule", r"Feature & CAD (mm) & Printed (mm) & $\Delta$ (mm) \\",
-         r"\midrule"]
-    diffs = []
+def mediciones(ruta):
+    """Lee un yaml de mediciones con calibrador. Cada rasgo puede agrupar varias medidas (nominal y medido
+    como listas en el mismo orden); medido null = no medible (NM), fuera de las estadisticas."""
+    d = yaml.safe_load(open(repo_path(ruta), encoding="utf-8"))
+    filas, diffs = [], []
     for r in d["rasgos"]:
-        dd = r["medido"] - r["nominal"]
-        diffs.append(dd)
-        L.append(f"{r['rasgo']} & {r['nominal']:.1f} & {r['medido']:.1f} & {dd:+.1f} \\\\")
+        nom = r["nominal"] if isinstance(r["nominal"], list) else [r["nominal"]]
+        med = r["medido"] if isinstance(r["medido"], list) else [r["medido"]]
+        dd = [None if m is None else m - n for n, m in zip(nom, med)]
+        diffs += [x for x in dd if x is not None]
+        filas.append((r["rasgo"], nom, med, dd))
     a = np.abs(diffs)
+    stats = {"mae": float(a.mean()), "rms": float(np.sqrt(np.mean(np.square(diffs)))), "max": float(a.max()),
+             "n": len(a), "pieza": d.get("pieza")}
+    return filas, stats
+
+
+def tabla_impresion(cfg):
+    """Tabla de una columna (IEEE): rasgo, CAD y Delta = impreso - CAD; los rasgos agrupados van en una fila."""
+    filas, st = mediciones(cfg["mediciones"])
+    fmt = lambda v, f: "/".join("NM" if x is None else f(x) for x in v)
+    L = [r"\begin{tabular}{lrr}", r"\toprule", r"Feature & CAD (mm) & $\Delta$ (mm) \\", r"\midrule"]
+    for rasgo, nom, _, dd in filas:
+        L.append(f"{rasgo.replace(' / ', '/')} & {fmt(nom, lambda x: f'{round(x, 1):g}')} & "
+                 f"{fmt(dd, lambda x: f'{x:+.1f}')} \\\\")
     L += [r"\midrule",
-          f"\\multicolumn{{3}}{{l}}{{MAE / RMS / max $|\\Delta|$ (n = {len(a)})}} & "
-          f"{a.mean():.2f} / {np.sqrt(np.mean(np.square(diffs))):.2f} / {a.max():.1f} \\\\",
+          f"\\multicolumn{{2}}{{l}}{{MAE / RMS / max $|\\Delta|$ (n = {st['n']})}} & "
+          f"{st['mae']:.2f}/{st['rms']:.2f}/{st['max']:.1f} \\\\",
           r"\bottomrule", r"\end{tabular}"]
-    return L, {"mae": float(a.mean()), "rms": float(np.sqrt(np.mean(np.square(diffs)))), "max": float(a.max()),
-               "n": len(a)}
+    prev = mediciones(cfg["mediciones_previas"])[1] if cfg.get("mediciones_previas") else None
+    return L, st, prev
 
 
 METRICAS = [("chamfer_mm", "CD (mm)", "menor", "{:.2f}", True), ("precision_mediana_mm", "Acc. (mm)", "menor",
@@ -369,20 +384,22 @@ def main():
 
     w = lambda n, L: (out / "tablas" / n).write_text("\n".join(L) + "\n", "utf-8")
     w("capturas.tex", tabla_capturas(cfg, caps, o3d))
-    Li, imp = tabla_impresion(cfg)
+    Li, imp, prev = tabla_impresion(cfg)
     w("impresion.tex", Li)
     w("resultados.tex", tabla_resultados(cfg, ev, caps))
     Lr, res = tabla_resumen(cfg, ev, caps)
     w("resumen.tex", Lr)
     mac = {"printmae": f"{imp['mae']:.2f}", "printrms": f"{imp['rms']:.2f}", "printmax": f"{imp['max']:.1f}",
            "nobj": str(len(caps))}
+    if prev:
+        mac.update({"printmaeprev": f"{prev['mae']:.2f}", "printnprev": str(prev["n"])})
     for t, r in res.items():
         k = {"nerf": "nerf", "gaussian": "gs", "fotogrametria": "mvs", "profundidad": "rgbd"}[t]
         mac.update({f"{k}R": f"{r['cr']:.2f}", f"{k}S": f"{r['cs']:.2f}", f"{k}D": f"{r['cr'] - r['cs']:+.2f}",
                     f"{k}FR": f"{r['fr']:.2f}", f"{k}FS": f"{r['fs']:.2f}", f"{k}ICP": f"{r['ci']:.2f}",
                     f"{k}shift": f"{r['sh']:.1f}"})
     w("numeros.tex", [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in mac.items()])
-    (out / "datos" / "numeros.json").write_text(json.dumps({"capturas": caps, "impresion": imp, "resumen": res},
+    (out / "datos" / "numeros.json").write_text(json.dumps({"capturas": caps, "impresion": imp, "impresion_previa": prev, "resumen": res},
                                                            indent=1), "utf-8")
     print(f"-> {out}/figuras, {out}/tablas ({len(caps)} pares: {', '.join(caps)})")
     print(json.dumps({"impresion": imp, "resumen": res}, indent=1))

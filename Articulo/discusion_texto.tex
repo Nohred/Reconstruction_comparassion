@@ -11,7 +11,7 @@ material-dependent range bias), similar to the characterization of warm-up, dept
 amplitude-related errors done for other time-of-flight cameras \cite{pasinetti2019tof}, which the paired setup makes directly measurable: the per-method ICP
 translation is an estimate of that bias.
 
-\subsection{Uncertainty of the comparison and choice of metric}
+\subsection{Uncertainty of the comparison and choice of metric}\label{sec:incertidumbre}
 Several error sources limit the resolution with which gaps can be resolved. The CAD-to-print deviation is
 \printmae~mm MAE (max \printmax~mm). The ChArUco board poses have a median detector error of about 0.4~mm
 in the twin, where the true pose is known.
@@ -26,12 +26,12 @@ low-texture regions empty; its CD is therefore similar to that of 3DGS, whose po
 thicker (median accuracy 1.22~mm). Reporting both directions of the distance and several thresholds is
 necessary, in agreement with \cite{knapitsch2017tanks}.
 
-\subsection{Limitations}
+\subsection{Limitations}\label{sec:limitaciones}
 This study uses one capture per object, so the repeatability of the real measurements, and thus confidence
 intervals of the gap, are not available. Materials and lighting of the twin were matched visually rather
 than measured, the objects were not placed at their real pose on the board (the twin uses a canonical
 placement, Section~\ref{sec:registro}), so the lighting direction relative to the object differs between
 domains, the depth noise model is provisional, and the CAD-to-print deviation was measured with a
-caliper on one artifact only. Color fidelity, which is relevant for the radiance-field methods, was not
+caliper, with one reading per feature. Color fidelity, which is relevant for the radiance-field methods, was not
 evaluated. Finally, five objects and one trajectory do not cover the variability of textures,
 reflectances and numbers of views that a full factorial study would require.

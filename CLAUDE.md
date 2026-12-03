@@ -22,7 +22,7 @@ Resultados/evaluacion/         informe.md + figuras/ (./run.sh informe; generado
 Resultados/reporte/            reporte.tex/.pdf corto (./run.sh reporte; recon.yaml reporte)
 Articulo/                      borrador IEEE TIM (ingles): main.tex + *_texto.tex (a mano), figuras/ tablas/
                                (generadas: ./run.sh articulo, recon.yaml articulo), refs.bib, IEEEtran.cls (CTAN),
-                               datos/mediciones_impresion.yaml (calibrador, de mediciones_temp.jpeg)
+                               datos/mediciones_impresion_{PI2,P1}.yaml (calibrador)
 configs/   common.yaml (rutas, formato, recon/entrada) | twin.yaml (captura sintetica, variabilidad)
            scene.yaml | objects.yaml | recon.yaml (tecnicas, perfiles, evaluacion)
 common/    geometria, intrinsecos, lectura de capturas, COLMAP, PLY (numpy)

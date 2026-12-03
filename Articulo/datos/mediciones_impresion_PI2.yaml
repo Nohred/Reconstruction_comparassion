@@ -1,0 +1,23 @@
+# Mediciones con calibrador de la pieza impresa PI2 (artefacto_metrico_PI2) vs su CAD.
+# Medidas de Jonatan, 2026-12-01: una lectura por rasgo, calibrador de 0.1 mm de resolucion.
+# Plantilla y nominales: mediciones_PI2.csv (derivada de cotas_nominales_artefacto.csv).
+# - Alturas medidas desde la cara inferior de la placa (nominal = altura sobre la placa + 8 mm).
+# - Distancias entre ejes de pilares: medida de borde exterior a borde exterior menos el diametro medido
+#   (24.8 mm en los tres pilares): A-B 128.8, A-C 88.7, B-C 147.0 mm.
+# - Barreno de 2 mm: no medible con calibrador (medido: null -> NM, fuera de las estadisticas).
+# Rasgos agrupados: nominal y medido son listas en el mismo orden. La medicion anterior de P1 esta en
+# mediciones_impresion_P1.yaml.
+pieza: PI2
+instrumento: calibrador (resolucion 0.1 mm, una lectura por rasgo)
+rasgos:
+  - {rasgo: "Plate length / width / thickness", nominal: [140.0, 100.0, 8.0],     medido: [139.9, 99.8, 8.0]}
+  - {rasgo: "Pillar diameter A / B / C",        nominal: [25.0, 25.0, 25.0],      medido: [24.8, 24.8, 24.8]}
+  - {rasgo: "Pillar height A / B / C",          nominal: [48.0, 38.0, 28.0],      medido: [48.2, 38.2, 28.2]}
+  - {rasgo: "Pillar axis distance AB / AC / BC", nominal: [104.0, 64.0, 122.115], medido: [104.0, 63.9, 122.2]}
+  - {rasgo: "Step height 1 / 2 / 3 / 4",        nominal: [13.0, 18.0, 23.0, 28.0], medido: [13.3, 18.4, 23.2, 28.3]}
+  - {rasgo: "Ring diameter outer / inner",      nominal: [30.0, 20.0],            medido: [29.8, 19.9]}
+  - {rasgo: "Ring height",                      nominal: 23.0,                    medido: 23.3}
+  - {rasgo: "Fin thickness 1 / 2 / 4 / 8",      nominal: [1.0, 2.0, 4.0, 8.0],    medido: [1.0, 2.0, 4.0, 8.0]}
+  - {rasgo: "Fin height",                       nominal: 23.0,                    medido: 23.2}
+  - {rasgo: "Bore diameter 2 / 4 / 8 / 12",     nominal: [2.0, 4.0, 8.0, 12.0],   medido: [null, 3.7, 7.7, 11.8]}
+  - {rasgo: "Bore depth",                       nominal: 6.0,                     medido: 5.8}

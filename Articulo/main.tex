@@ -11,13 +11,12 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 \input{tablas/numeros.tex}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \begin{document}
 
 \title{Quantifying the Sim-to-Real Gap of 3D Reconstruction With Paired Real and Digital-Twin Captures}
 
-\author{Juan Ulises Calderon Huerta, Jonathan Daniel Navarrete Gomez,
+\author{Juan Ulises Calderon Huerta, Jonatan Daniel Navarrete Gomez,
         and Dora Luz Almanza Ojeda,~\IEEEmembership{Member,~IEEE}%
 \thanks{Manuscript received \today. This work received no external funding.
 \emph{(Corresponding author: Dora Luz Almanza Ojeda.)}}%
@@ -38,20 +37,19 @@ Simulated captures are increasingly used to develop and validate 3D reconstructi
 their accuracy transfers to physical measurements has not been quantified for the main families of methods.
 We present a paired benchmark in which each real capture of a 3D-printed object, acquired with three fixed
 Intel RealSense L515 cameras and a ChArUco-instrumented turntable, is reproduced in NVIDIA Isaac Sim with
-the same camera intrinsics, extrinsics and per-stop turntable poses. Both captures are processed with neural radiance fields (NeRF), 3D Gaussian splatting (3DGS),
-multi-view stereo (MVS) and RGB-D TSDF fusion using identical inputs and known poses. Every point cloud is
-cleaned and scored with the same protocol against the CAD model in terms of accuracy, completeness, Chamfer
-distance, 95th-percentile Hausdorff distance and F-score at 1, 2 and 5~mm. The twin reproduces the real board detections with a median
-reprojection difference of \textbf{0.11~px} and object silhouettes with IoU~$\geq$~\textbf{0.975}, and the
-printing error of the reference artifact, measured with a caliper, is \textbf{\printmae~mm} MAE. For the
-image-based methods the twin predicts the real Chamfer distance within a few tenths of a millimeter on
-average. In contrast, RGB-D fusion is the most accurate method in simulation (\textbf{\rgbdS~mm}) and the
-least accurate on real data (\textbf{\rgbdR~mm}), where it is dominated by a 2.5--16~mm offset of the L515 depth with respect
-to the photogrammetric frame. We release the capture format, the twin, and the evaluation code.
+the same intrinsics, extrinsics, per-stop poses and acquisition code. Both captures are processed with neural
+radiance fields (NeRF), 3D Gaussian splatting (3DGS), multi-view stereo (MVS) and RGB-D TSDF fusion, and
+every point cloud is scored with one protocol against the CAD model using accuracy, completeness, Chamfer
+distance, Hausdorff distance and F-score. The virtual cameras match the real ones within \textbf{0.11~px}
+and the printing error of the reference artifact is \textbf{\printmae~mm} MAE. For the image-based methods
+the twin predicts the real Chamfer distance within a few tenths of a millimeter on average. In contrast,
+RGB-D fusion is the most accurate method in simulation (\textbf{\rgbdS~mm}) and the least accurate on real
+data (\textbf{\rgbdR~mm}), dominated by an offset of the L515 depth of 2.7--3.4~mm on the board that grows
+to 16~mm on a translucent material. We release the code, CAD models, captures and reconstructions.
 \end{abstract}
 
 \begin{IEEEkeywords}
-3D reconstruction, digital twin, LiDAR camera, metrology, measurement uncertainty.
+3D reconstruction, digital twin, sim-to-real gap, LiDAR camera, metrology, measurement uncertainty.
 \end{IEEEkeywords}
 
 % ============================================================================================
@@ -91,7 +89,7 @@ real Chamfer distance of the three image-based methods within 0.32~mm, whereas i
 RGB-D fusion by a factor of ten. The dominant real error of RGB-D fusion is traced to an offset between the
 L515 depth and the photogrammetric frame of the color cameras.
 \end{enumerate}
-The code, the capture format and the real captures are available at
+The code, CAD models, captures and reconstructions are available at
 \url{https://github.com/Nohred/Reconstruction_comparassion}.
 
 % ============================================================================================
@@ -163,21 +161,23 @@ twin; only the source of the images and depth maps differs.}
 \end{figure*}
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figuras/setup.pdf}
+\includegraphics[width=0.95\textwidth]{figuras/setup.pdf}
 \caption{Acquisition rig reconstructed from the ChArUco poses. (a)~Side view, with each camera rotated about
 the turntable axis into the drawing plane, and the four degrees of freedom of the CAD registration. (b)~Top view with the relative azimuths and the 16 viewpoints of the middle camera relative to the
 turning board. Cameras are to scale, turntable and object are schematic.}
 \label{fig:setup}
 \end{figure*}
 
-\subsection{Acquisition rig}
+\subsection{Acquisition rig}\label{sec:rig}
 Three Intel RealSense L515 LiDAR cameras \cite{intel2020l515} (\emph{high}, \emph{middle}, \emph{low}) are
-fixed around a turntable that carries the object on a ChArUco board (10$\times$7 squares of 24~mm, 18~mm
-markers, DICT\_5X5\_250 \cite{garrido2014aruco}) printed on a letter-size sheet. A capture consists of 16
-stops per revolution. At each stop every camera records one 1280$\times$720 color image and ten depth frames
-(0.25~mm depth units). The pose of the board in each color camera is detected with OpenCV~4.10 and fused
-across cameras in a common rig frame (the color frame of the reference camera), so every view has a
-metric pose in the board frame. The resulting 48 views per capture are the input to all methods.
+fixed on tripods around a manually rotated turntable that carries the object on a ChArUco board
+(10$\times$7 squares of 24~mm, 18~mm markers, DICT\_5X5\_250 \cite{garrido2014aruco}) printed on a
+letter-size sheet. A capture consists of 16 stops per revolution. At each stop every camera records one
+1280$\times$720 color image and ten depth frames (0.25~mm depth units), one camera at a time so that the
+lasers do not interfere. The board pose in each color image is detected with OpenCV~4.10, accepted if its
+RMS reprojection error is below 1~px, and fused across cameras in a common rig frame (the color frame of
+the middle camera), calibrated beforehand with the empty board. Every view thus has a metric pose in the
+board frame. All 48 views of every capture were accepted and are the input to all methods.
 
 Fig.~\ref{fig:setup} shows the rig geometry recovered from these poses over all captures. The optical centers
 of the high, middle and low cameras are at horizontal distances of $228.5\pm1.7$, $352.8\pm0.9$ and
@@ -189,18 +189,19 @@ captures share one rig calibration, they express repeatability across stops and 
 
 \subsection{Digital twin}\label{sec:gemelo}
 The twin is built in Isaac Sim~6.2 with the RTX renderer. Cameras are placed with the real rig extrinsics
-and remain fixed. The turntable assembly (sheet, cardboard and object) is rotated at each stop by the
+and remain fixed. The unmodified acquisition script of the real rig writes the twin capture from
+the renders. The turntable assembly (sheet, cardboard and object) is rotated at each stop by the
 measured board transform, so the final camera-to-board poses reproduce the real ones exactly. The OpenCV
 pinhole model with the real intrinsics is used for the color lens, with a half-pixel correction of the
 principal point because the RTX pinhole schema places the pixel origin at the corner. The object is the CAD
 mesh (millimeters, Z-up) placed at a canonical pose, with its bounding box centered on the turntable axis, yaw zero and resting on the board.
 Its material is matched to the filament. The five test objects, named Bunny-S, Bunny-L, PI2, P1 and Caesar,
 are listed in Table~\ref{tab:capturas} and described in Section~\ref{sec:objetos}. The real objects were placed by hand, so their pose on the board, recovered afterwards by the CAD registration of
-Section~\ref{sec:registro}, differs from the canonical one: by a rotation of about 180$^\circ$ (Bunny-S,
-PI2, P1) or 90$^\circ$ (Caesar), and by a 37~mm offset from the axis at zero yaw (Bunny-L). Because the
-16 stops are spaced by 22.5$^\circ$, a 90$^\circ$ or 180$^\circ$ rotation leaves the set of object-relative
-viewpoints unchanged up to a cyclic shift of the stops. What differs is the direction of the static
-lighting relative to the object and, for Bunny-L, the distance to the cameras. Depth maps are rendered ideally and degraded with a provisional
+Section~\ref{sec:registro}, differs from the canonical one. It is rotated by about 180$^\circ$ (Bunny-S,
+PI2, P1) or 90$^\circ$ (Caesar), and Bunny-L is offset 37~mm from the axis at zero yaw. Since the stops
+are spaced by about 22.5$^\circ$, a 90$^\circ$ or 180$^\circ$ rotation leaves the object-relative
+viewpoints approximately unchanged up to a cyclic shift of the stops. What differs is the direction of the static lighting relative to the object and,
+for Bunny-L, the distance to the cameras. Depth maps are rendered ideally and degraded with a provisional
 sensor model: zero-mean Gaussian noise with a per-camera standard deviation (3.5, 1.6 and 0.9~mm for the
 high, middle and low cameras), 6\% random dropout and invalidation of pixels at depth discontinuities larger
 than 20~mm. The twin is written in exactly the real capture format, so the reconstruction code cannot
@@ -208,19 +209,18 @@ distinguish both sources.
 
 \begin{table}[!ht]
 \centering\footnotesize
-\caption{Test objects (CAD size), filament, and fidelity of the digital twin: median ChArUco reprojection
-difference and median silhouette IoU over the 48 views.}
+\caption{Test objects (CAD size), filament, and geometric consistency of the twin: median ChArUco
+reprojection difference and median silhouette IoU over the 48 views.}
 \label{tab:capturas}
 \input{tablas/capturas.tex}
 \end{table}
 
-\subsection{Twin fidelity}
-The fidelity of each twin is measured before reconstruction (Table~\ref{tab:capturas}). First, the ChArUco
+\subsection{Geometric consistency of the twin}
+The geometric consistency of each twin is checked before reconstruction (Table~\ref{tab:capturas}). First, the ChArUco
 board is detected in every rendered view with the same OpenCV version and its corners are compared with
 the projection of the board under the real pose. The median difference is 0.106--0.117~px. Second, the
 rendered object silhouette is compared with the projection of the CAD mesh at its twin pose through the
-real cameras. The median intersection-over-union is 0.975--0.989, with centroid offsets below 0.25~px. These values bound the
-geometric disagreement between both domains that is due to the twin itself.
+real cameras. The median intersection-over-union is 0.975--0.989, with centroid offsets below 0.25~px.
 
 \begin{figure*}[!t]
 \centering
@@ -231,20 +231,26 @@ geometric disagreement between both domains that is due to the twin itself.
 \end{figure*}
 
 \subsection{Test objects and printing accuracy}\label{sec:objetos}
-Five FDM-printed objects were captured (Fig.~\ref{fig:gemelo}): the Stanford bunny at two scales (Bunny-S,
-Bunny-L), a bust of Caesar printed in a translucent glow-in-the-dark PLA, and two metrological artifacts
-with primitive features (PI2 and P1). Because the CAD model, not the printed part, is used as ground truth,
-the CAD-to-print deviation is an error floor for every method. It was measured on P1 with a caliper
-(resolution 0.1~mm) on 15 features (Table~\ref{tab:impresion}). The base length and width match the CAD
-exactly. The deviations follow known FDM effects, namely first-layer squish (+0.3~mm in base height), wall
-over-extrusion (+0.2~mm), rounding of a sharp 45$^\circ$ edge ($-0.3$~mm) and an undersized bore
-($-0.5$~mm). The mean absolute deviation is \printmae~mm (RMS \printrms~mm, maximum \printmax~mm), an order
-of magnitude below the reconstruction errors reported below.
+Five FDM-printed objects were captured (Fig.~\ref{fig:gemelo}). They are the Stanford bunny at two scales
+(Bunny-S, Bunny-L), a bust of Caesar (a pencil holder) in translucent glow-in-the-dark PLA, and two metrological artifacts with primitive features, PI2 and P1 (dark-grey PETG).
+The GT keeps the barely visible inner cavity of Caesar, which lowers its
+completeness for every method. PI2 (140$\times$100$\times$48~mm)
+has three domed pillars for sphere-to-sphere distances as in VDI/VDE 2634-2 \cite{vdi2634}, steps, a ring,
+a ramp, and fins and bores of 1 to 12~mm that bracket the resolution limit of every method.
+
+Because the CAD model, not the printed part, is used as ground truth, the CAD-to-print deviation is an
+error floor for every method. It was measured on PI2 with a caliper (resolution 0.1~mm, one reading per
+feature) on 28 features (Table~\ref{tab:impresion}). Heights grow by 0.2 to 0.4~mm, outer dimensions
+shrink by 0.1 to 0.2~mm and bores print undersized by up to 0.3~mm, as is usual in FDM. The mean absolute
+deviation is \printmae~mm (RMS \printrms~mm, maximum \printmax~mm), an order of magnitude below the
+reconstruction errors reported below, and \printmaeprev~mm on \printnprev{} features of P1.
 
 \begin{table}[!t]
 \centering\footnotesize
-\caption{CAD-to-print deviation of the P1 artifact (caliper, 0.1~mm resolution).}
+\caption{CAD-to-print deviation $\Delta$ of PI2 (caliper, 0.1~mm). Heights from the plate underside.
+NM: not measurable.}
 \label{tab:impresion}
+\setlength{\tabcolsep}{4pt}
 \input{tablas/impresion.tex}
 \end{table}
 
@@ -255,10 +261,12 @@ board frame, region-of-interest (ROI) masks given by a vertical cylinder around 
 RGB-D fusion, the depth frames. Poses are never re-estimated, so the comparison isolates surface
 reconstruction from pose estimation. All outputs are expressed in the board frame in meters.
 
-\emph{RGB-D fusion.} For each view, pixels valid in at least half of the ten frames are averaged and
-back-projected through the depth intrinsics and the depth-to-color extrinsics of each L515. The 48 point clouds are refined by multi-view point-to-plane ICP \cite{besl1992icp} with a Tukey kernel (2~mm) between
-neighboring stops and cameras (corrections limited to 5~mm), and integrated in a TSDF
-\cite{curless1996volumetric} with 1.5~mm voxels and 6~mm truncation (Open3D \cite{zhou2018open3d}).
+\emph{RGB-D fusion.} For each view, the depth is the per-pixel median of the ten frames, keeping only
+pixels valid in at least half of them, and it is back-projected through the depth intrinsics and the
+depth-to-color extrinsics of each L515. The 48 point clouds are refined by multi-view point-to-plane ICP
+\cite{besl1992icp} with a Tukey kernel (2~mm) between neighboring stops and cameras (corrections limited to
+5~mm), and integrated in a TSDF \cite{curless1996volumetric} with 1.5~mm voxels and 6~mm truncation
+(Open3D \cite{zhou2018open3d}). This ICP reduces the misalignment between views but cannot remove an offset common to all of them.
 
 \emph{MVS.} COLMAP \cite{schoenberger2016sfm,schoenberger2016mvs} triangulates a sparse model with the fixed
 poses and runs patch-match stereo with geometric consistency at full resolution. The depth maps are fused with
@@ -275,7 +283,7 @@ Each fused surface is sampled with 300\,000 points to obtain the evaluated point
 
 % ============================================================================================
 \section{Evaluation Protocol}
-\subsection{Point-cloud cleaning}
+\subsection{Point-cloud cleaning}\label{sec:limpieza}
 Every point cloud, real or synthetic, is cleaned with the same parameters and then scored
 (Fig.~\ref{fig:limpieza}), so that no method or domain receives its own tuning.
 \begin{enumerate}
@@ -299,7 +307,7 @@ several parts.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figuras/limpieza.pdf}
+\includegraphics[width=0.85\columnwidth]{figuras/limpieza.pdf}
 \caption{Point-cloud cleaning of the real PI2 reconstructions (side view). Floaters above the plotted range are
 counted in the titles.}
 \label{fig:limpieza}
